@@ -1,0 +1,155 @@
+.memory-photo {
+  cursor: zoom-in;
+}
+
+.memory-photo:focus-visible {
+  outline: 2px solid #e7a3ae;
+  outline-offset: 4px;
+}
+
+.photo-lightbox {
+  position: fixed;
+  width: min(94vw, 1100px);
+  height: min(90vh, 820px);
+  max-width: none;
+  max-height: none;
+  padding: 58px 76px 48px;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  color: #f8eeee;
+  background: #100b0e;
+  border: 1px solid #ffffff30;
+  box-shadow: 0 25px 90px #000b;
+}
+
+.photo-lightbox[open] {
+  display: flex;
+}
+
+.photo-lightbox::backdrop {
+  background: rgba(0, 0, 0, .88);
+  backdrop-filter: blur(7px);
+}
+
+.photo-lightbox img {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  border: 1px solid #ffffff24;
+}
+
+.photo-lightbox button {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  color: #f8eeee;
+  background: rgba(15, 10, 12, .9);
+  border: 1px solid #ffffff40;
+  cursor: pointer;
+  transition: background .2s ease, border-color .2s ease;
+}
+
+.photo-lightbox button:hover {
+  background: #4a1724;
+  border-color: #e7a3ae;
+}
+
+.photo-lightbox-close {
+  top: 14px;
+  right: 16px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  font-size: 25px;
+}
+
+.photo-lightbox-nav {
+  top: 50%;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  font-size: 30px;
+  transform: translateY(-50%);
+}
+
+.photo-lightbox-nav.previous {
+  left: 16px;
+}
+
+.photo-lightbox-nav.next {
+  right: 16px;
+}
+
+.photo-lightbox-counter {
+  position: absolute;
+  bottom: 8px;
+  left: 0;
+  width: 100%;
+  color: #d7c4c8;
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-align: center;
+}
+
+.celebration-burst {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  pointer-events: none;
+  animation: celebration-cleanup 1.6s forwards;
+}
+
+.celebration-piece {
+  position: absolute;
+  margin: -.5em 0 0 -.5em;
+  color: #e7a3ae;
+  font-size: 22px;
+  text-shadow: 0 0 12px #e04a6580;
+  animation: celebration-pop 1.4s cubic-bezier(.15,.7,.25,1) forwards;
+}
+
+.celebration-piece:nth-child(3n) {
+  color: #f4d8a2;
+}
+
+.celebration-piece:nth-child(3n + 1) {
+  font-size: 16px;
+}
+
+@keyframes celebration-pop {
+  to {
+    transform: translate(var(--x), var(--y)) rotate(var(--rotation)) scale(.25);
+    opacity: 0;
+  }
+}
+
+@keyframes celebration-cleanup {
+  to {
+    visibility: hidden;
+  }
+}
+
+@media (max-width: 600px) {
+  .photo-lightbox {
+    width: 100vw;
+    height: 100dvh;
+    padding: 64px 48px;
+    border: 0;
+  }
+
+  .photo-lightbox-nav.previous {
+    left: 8px;
+  }
+
+  .photo-lightbox-nav.next {
+    right: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photo-lightbox button {
+    transition: none;
+  }
+}

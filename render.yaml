@@ -1,0 +1,6 @@
+services:
+  - type: web
+    name: shaik-mastan-birthday-site
+    runtime: static
+    buildCommand: ""
+    staticPublishPath: .

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090709"><title>Admin Studio | For Shaik Mastan</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css"><link rel="stylesheet" href="css/admin.css">
+</head>
+<body class="admin-body">
+  <div class="admin-shell">
+    <header class="admin-header"><a class="brand" href="index.html"><span>♥</span> FOR SHAIK MASTAN</a><span>ADMIN STUDIO</span><a href="index.html" target="_blank">VIEW WEBSITE ↗</a></header>
+    <section class="login-panel" id="loginPanel">
+      <div class="admin-lock">♙</div><p class="eyebrow">PRIVATE CREATOR ACCESS</p><h1>Welcome <em>back.</em></h1>
+      <p class="admin-muted">Sign in to personalise Shaik Mastan's birthday experience.</p>
+      <form id="loginForm"><label for="adminPassword">ADMIN PASSWORD</label><input id="adminPassword" type="password" autocomplete="current-password" placeholder="Enter admin password" required><button class="primary-btn" type="submit">Unlock dashboard ↗</button><p class="form-error" id="loginError"></p></form>
+
+    </section>
+
+    <section class="dashboard" id="dashboard" hidden>
+      <div class="dashboard-title"><div><p class="eyebrow">YOUR PRIVATE WORKSPACE</p><h1>Birthday <em>studio.</em></h1><p class="admin-muted">Make this little corner of the internet feel like your story.</p></div><button class="outline-btn" id="logoutBtn">Log out</button></div>
+      <div class="admin-stats"><div><small>RECIPIENT</small><b>Shaik Mastan</b></div><div><small>EXPERIENCE</small><b>Romantic / Luxury</b></div><div><small>STORAGE</small><b>This browser</b></div></div>
+      <form id="contentForm" class="editor-card">
+        <div class="editor-heading"><span>01 / PERSONAL MESSAGES</span><h2>Make it <em>personal.</em></h2></div>
+        <label for="introInput">INTRODUCTION MESSAGE</label><textarea id="introInput" rows="4"></textarea>
+        <label for="letterInput">LOVE LETTER</label><textarea id="letterInput" rows="8"></textarea>
+        <label for="surpriseInput">HIDDEN SURPRISE MESSAGE</label><textarea id="surpriseInput" rows="4"></textarea>
+        <button class="primary-btn" type="submit">Save messages ♥</button><p class="save-status" id="contentStatus" aria-live="polite"></p>
+      </form>
+      <section class="editor-card">
+        <div class="editor-heading"><span>02 / PHOTO MEMORIES</span><h2>Your <em>gallery.</em></h2></div>
+        <p class="admin-muted">Choose photos from your device. They are saved in this browser for this demo.</p>
+        <label class="upload-box" for="photoUpload"><span>＋</span><b>Choose memory photos</b><small>JPG, PNG or WebP · Keep images under 2 MB each</small><input id="photoUpload" type="file" accept="image/jpeg,image/png,image/webp" multiple></label>
+        <div class="admin-gallery" id="adminGallery"></div>
+      </section>
+      <section class="editor-card">
+        <div class="editor-heading"><span>03 / SOUNDTRACK</span><h2>Set the <em>mood.</em></h2></div>
+        <label class="upload-box audio-upload" for="musicUpload"><span>♫</span><b>Upload background music</b><small>MP3 or WAV · Keep file under 8 MB</small><input id="musicUpload" type="file" accept="audio/mpeg,audio/wav,audio/ogg"></label>
+        <p class="save-status" id="musicStatus"></p><button class="outline-btn" id="removeMusicBtn" type="button">Remove soundtrack</button>
+      </section>
+      <section class="editor-card security-card">
+        <div class="editor-heading"><span>04 / ACCOUNT</span><h2>Change your <em>password.</em></h2></div>
+        <form id="passwordForm"><label for="newPassword">NEW PASSWORD (AT LEAST 6 CHARACTERS)</label><input id="newPassword" type="password" minlength="6" required placeholder="Create a strong password"><button class="outline-btn" type="submit">Update password</button><p class="save-status" id="passwordStatus"></p></form>
+      </section>
+      <div class="admin-warning"><b>Important security note</b><p>This is a static HTML/CSS/JavaScript project. The admin login and edits use browser storage, so they are suitable for a personal demo but are not secure authentication or shared cloud storage. Anyone who can inspect the site's files may bypass the login. For a public website with genuinely private admin access and shared updates, use a server-side backend and database.</p></div>
+    </section>
+    <footer class="admin-footer">BUILT WITH ♥ FOR SHAIK MASTAN</footer>
+  </div>
+  <script src="js/admin.js"></script>
+</body>
+</html>
